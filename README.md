@@ -77,27 +77,19 @@ Manage the LLM providers configured for the tenant.
 ## Installation & Usage
 
 ### 1. Gemini CLI (Native Integration)
-To install this MCP server into your global Gemini CLI environment:
 
-1. Clone this repository to a permanent location on your machine.
-2. Ensure you have the required environment variables exported in your shell profile (e.g., ~/.bashrc or ~/.zshrc), or define them directly in the Gemini settings file.
-3. Add the server to your ~/.gemini/settings.json under the mcpServers object:
+The fastest way to install this MCP server into your Gemini CLI is to use the native command.
 
-{
-  "mcpServers": {
-    "zscaler-aiguard-mcp": {
-      "command": "uv",
-      "args": ["run", "--manifest-path", "/path/to/Zscaler-AI-Guard-Control-Plane-MCP/pyproject.toml", "fastmcp", "run", "/path/to/Zscaler-AI-Guard-Control-Plane-MCP/server.py"],
-      "env": {
-        "ZSCALER_CLIENT_ID": "your_client_id",
-        "ZSCALER_CLIENT_SECRET": "your_client_secret",
-        "ZSCALER_VANITY_DOMAIN": "your_vanity_domain"
-      }
-    }
-  }
-}
+First, clone this repository:
+```bash
+git clone https://github.com/hshen-ai/zscaler-aiguard-mcp.git
+cd zscaler-aiguard-mcp
+```
 
-4. Restart your Gemini CLI session.
+Then, run the simplified MCP installation command (ensure you replace the placeholder credentials with your actual ZIdentity keys):
+```bash
+gemini mcp add zscaler-aiguard-mcp --env ZSCALER_CLIENT_ID=your_client_id --env ZSCALER_CLIENT_SECRET=your_client_secret --env ZSCALER_VANITY_DOMAIN=your_vanity_domain -- uv run --manifest-path ./pyproject.toml fastmcp run ./server.py
+```
 
 ### 2. Claude Desktop / Claude Code
 Add the server to your claude_desktop_config.json or .claude/mcp-servers.json:
