@@ -82,13 +82,13 @@ The fastest way to install this MCP server into your Gemini CLI is to use the na
 
 First, clone this repository:
 ```bash
-git clone https://github.com/hshen-ai/zscaler-aiguard-mcp.git
-cd zscaler-aiguard-mcp
+git clone https://github.com/hshen-ai/zscaler-aiguard-control-plane-mcp.git
+cd zscaler-aiguard-control-plane-mcp
 ```
 
 Then, run the simplified MCP installation command (ensure you replace the placeholder credentials with your actual ZIdentity keys):
 ```bash
-gemini mcp add zscaler-aiguard-mcp --env ZSCALER_CLIENT_ID=your_client_id --env ZSCALER_CLIENT_SECRET=your_client_secret --env ZSCALER_VANITY_DOMAIN=your_vanity_domain -- uv run --manifest-path ./pyproject.toml fastmcp run ./server.py
+gemini mcp add zscaler-aiguard-control-plane-mcp --env ZSCALER_CLIENT_ID=your_client_id --env ZSCALER_CLIENT_SECRET=your_client_secret --env ZSCALER_VANITY_DOMAIN=your_vanity_domain -- uv run --manifest-path ./pyproject.toml fastmcp run ./server.py
 ```
 
 ### 2. Claude Desktop / Claude Code
@@ -96,7 +96,7 @@ Add the server to your claude_desktop_config.json or .claude/mcp-servers.json:
 
 {
   "mcpServers": {
-    "zscaler-aiguard-mcp": {
+    "zscaler-aiguard-control-plane-mcp": {
       "command": "uv",
       "args": ["run", "fastmcp", "run", "/path/to/Zscaler-AI-Guard-Control-Plane-MCP/server.py"],
       "env": {
@@ -110,6 +110,6 @@ Add the server to your claude_desktop_config.json or .claude/mcp-servers.json:
 
 ### 3. Cursor IDE
 In Cursor Settings > Features > MCP, add a new server:
-*   Name: zscaler-aiguard-mcp
+*   Name: zscaler-aiguard-control-plane-mcp
 *   Type: command
 *   Command: uv run fastmcp run /path/to/Zscaler-AI-Guard-Control-Plane-MCP/server.py
