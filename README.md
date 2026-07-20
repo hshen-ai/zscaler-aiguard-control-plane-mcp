@@ -1,6 +1,6 @@
 # Zscaler AI Guard Control Plane MCP
 
-An official Model Context Protocol (MCP) server that provides AI agents (Gemini, Claude, Cursor) with programmatic, REST-based access to the **Zscaler AI Guard (Zseclipse)** ecosystem.
+An unofficial Model Context Protocol (MCP) server that provides AI agents (Gemini, Claude, Cursor) with programmatic, REST-based access to the **Zscaler AI Guard (Zseclipse)** ecosystem.
 
 This MCP server allows your AI assistants to autonomously list, create, update, and delete Detection Policies, Match Rules, LLM Applications, and LLM Providers.
 
